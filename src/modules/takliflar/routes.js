@@ -129,7 +129,7 @@ router.get('/takliflar', ah(async (req, res) => {
   const { rows } = await db.query(
     `SELECT t.*, b.nomi AS bolim_nomi,
             u.ism, u.familiya, u.ochestva, u.role AS muallif_role,
-            to_char(t.created_at AT TIME ZONE 'Asia/Tashkent', 'DD.MM.YYYY HH24:MI') AS vaqt
+            to_char(t.created_at AT TIME ZONE 'Asia/Tashkent', 'DD.MM.YYYY HH24:MI') AS vaqt_fmt
        FROM takliflar t
        JOIN users u ON u.id = t.user_id
        LEFT JOIN bolimlar b ON b.id = t.bolim_id
@@ -197,7 +197,7 @@ router.get('/takliflar/:id', ah(async (req, res) => {
     `SELECT t.*, b.nomi AS bolim_nomi,
             u.ism, u.familiya, u.ochestva, u.role AS muallif_role,
             ju.ism AS j_ism, ju.familiya AS j_familiya,
-            to_char(t.created_at AT TIME ZONE 'Asia/Tashkent', 'DD.MM.YYYY HH24:MI') AS vaqt,
+            to_char(t.created_at AT TIME ZONE 'Asia/Tashkent', 'DD.MM.YYYY HH24:MI') AS vaqt_fmt,
             to_char(t.javob_vaqti AT TIME ZONE 'Asia/Tashkent', 'DD.MM.YYYY HH24:MI') AS javob_vaqti_fmt
        FROM takliflar t
        JOIN users u ON u.id = t.user_id
