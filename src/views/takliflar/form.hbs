@@ -1,0 +1,47 @@
+<div class="head">
+  <h1>{{title}}</h1>
+  <a class="btn" href="/takliflar">← Ro'yxat</a>
+</div>
+
+<form class="card" method="post" action="/takliflar">
+  {{> csrf}}
+  <div class="row">
+    <div class="field">
+      <label for="turi">Turi</label>
+      <select id="turi" name="turi" required>
+        <option value="taklif" {{sel 'taklif' t.turi}}>Taklif</option>
+        <option value="shikoyat" {{sel 'shikoyat' t.turi}}>Shikoyat</option>
+      </select>
+      {{> err msg=errors.turi}}
+    </div>
+    <div class="field">
+      <label for="bolim_id">Bo'lim (ixtiyoriy)</label>
+      <select id="bolim_id" name="bolim_id">
+        <option value="">Umumiy (barchaga)</option>
+        {{#each bolimlar}}
+          <option value="{{id}}" {{sel id ../t.bolim_id}}>{{label}}</option>
+        {{/each}}
+      </select>
+      {{> err msg=errors.bolim_id}}
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="mavzu">Mavzu</label>
+    <input type="text" id="mavzu" name="mavzu" value="{{t.mavzu}}" required maxlength="200" placeholder="Qisqa sarlavha">
+    {{> err msg=errors.mavzu}}
+  </div>
+
+  <div class="field">
+    <label for="matn">Batafsil matn</label>
+    <textarea id="matn" name="matn" required maxlength="3000" placeholder="Taklif yoki shikoyatingizni batafsil yozing...">{{t.matn}}</textarea>
+    {{> err msg=errors.matn}}
+  </div>
+
+  <label class="check">
+    <input type="checkbox" name="anonim" value="1" {{chk t.anonim}}>
+    Anonim tarzda yuborish (ismingiz rahbariyatga ko'rinmaydi)
+  </label>
+
+  <button class="btn-primary mt" type="submit">Yuborish</button>
+</form>

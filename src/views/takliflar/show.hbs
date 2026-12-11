@@ -1,0 +1,75 @@
+<div class="head">
+  <h1>#{{item.id}} — {{item.mavzu}}</h1>
+  <a class="btn" href="/takliflar">← Ro'yxat</a>
+</div>
+
+<div class="card">
+  <dl class="kv">
+    <dt>Turi</dt>
+    <dd><span class="badge {{#if (eq item.turi 'shikoyat')}}b-rad_etildi{{else}}b-role{{/if}}">{{item.turiLabel}}</span></dd>
+
+    <dt>Holat</dt>
+    <dd><span class="badge {{item.statusBadge}}">{{item.statusLabel}}</span></dd>
+
+    <dt>Bo'lim</dt>
+    <dd>{{#if item.bolim_nomi}}{{item.bolim_nomi}}{{else}}<span class="muted">Umumiy</span>{{/if}}</dd>
+
+    <dt>Muallif</dt>
+    <dd>
+      {{item.muallif}}
+      {{#if (and item.anonim item.isOwner)}}<small class="muted">(anonim yuborilgan)</small>{{/if}}
+    </dd>
+
+    <dt>Yuborilgan vaqt</dt>
+    <dd>{{item.vaqt}}</dd>
+
+    <dt>Matn</dt>
+    <dd>{{item.matn}}</dd>
+  </dl>
+
+  {{#if canDelete}}
+  <hr>
+  <form method="post" action="/takliflar/{{item.id}}/delete" data-confirm="Ushbu murojaat o'chirilsinmi?">
+    {{> csrf}}
+    <button class="btn-sm btn-red" type="submit">O'chirish</button>
+  </form>
+  {{/if}}
+</div>
+
+{{#if item.javob}}
+<div class="card">
+  <h2>Mas'ul javobi</h2>
+  <dl class="kv">
+    {{#if item.javobBergan}}
+    <dt>Javob berdi</dt>
+    <dd>{{item.javobBergan}}</dd>
+    {{/if}}
+    {{#if item.javob_vaqti_fmt}}
+    <dt>Vaqt</dt>
+    <dd>{{item.javob_vaqti_fmt}}</dd>
+    {{/if}}
+    <dt>Javob</dt>
+    <dd>{{item.javob}}</dd>
+  </dl>
+</div>
+{{/if}}
+
+{{#if canRespond}}
+<form class="card" method="post" action="/takliflar/{{item.id}}/javob">
+  {{> csrf}}
+  <h2>Holatni yangilash va javob berish</h2>
+  <div class="field">
+    <label for="status">Holat</label>
+    <select id="status" name="status" required>
+      {{#each statusOptions}}
+        <option value="{{value}}" {{sel value ../item.status}}>{{label}}</option>
+      {{/each}}
+    </select>
+  </div>
+  <div class="field">
+    <label for="javob">Javob / izoh</label>
+    <textarea id="javob" name="javob" maxlength="3000" placeholder="Foydalanuvchiga javob yozing...">{{item.javob}}</textarea>
+  </div>
+  <button class="btn-primary" type="submit">Saqlash</button>
+</form>
+{{/if}}

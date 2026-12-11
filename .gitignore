@@ -1,0 +1,7 @@
+node_modules/
+.env
+*.dump
+*.log
+.DS_Store
+schema-dump.txt
+db-tuzilma.txt

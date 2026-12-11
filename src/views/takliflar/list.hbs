@@ -1,0 +1,69 @@
+<div class="head">
+  <h1>Takliflar va shikoyatlar</h1>
+  <div class="actions"><a class="btn btn-primary" href="/takliflar/yangi">+ Yangi yozish</a></div>
+</div>
+
+<form class="card filters" method="get" action="/takliflar">
+  <div class="field">
+    <label for="turi">Turi</label>
+    <select id="turi" name="turi">
+      <option value="">Hammasi</option>
+      <option value="taklif" {{sel 'taklif' filters.turi}}>Taklif</option>
+      <option value="shikoyat" {{sel 'shikoyat' filters.turi}}>Shikoyat</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="status">Holat</label>
+    <select id="status" name="status">
+      <option value="">Hammasi</option>
+      {{#each statusOptions}}
+        <option value="{{value}}" {{sel value ../filters.status}}>{{label}}</option>
+      {{/each}}
+    </select>
+  </div>
+  <div class="field">
+    <label for="q">Qidirish</label>
+    <input type="search" id="q" name="q" value="{{filters.q}}" placeholder="Mavzu yoki matn...">
+  </div>
+  <div><button type="submit">Ko'rsatish</button></div>
+</form>
+
+<div class="card flush">
+  <div class="table-wrap">
+    <table class="stack">
+      <thead>
+        <tr>
+          <th>Sana</th>
+          <th>Turi</th>
+          <th>Mavzu</th>
+          <th>Bo'lim</th>
+          {{#if manager}}<th>Muallif</th>{{/if}}
+          <th>Holat</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each items}}
+        <tr>
+          <td data-l="Sana" class="nowrap">{{vaqt}}</td>
+          <td data-l="Turi">
+            <span class="badge {{#if (eq turi 'shikoyat')}}b-rad_etildi{{else}}b-role{{/if}}">{{turiLabel}}</span>
+          </td>
+          <td data-l="Mavzu">
+            <a href="/takliflar/{{id}}"><b>{{mavzu}}</b></a>
+            {{#if javob}}<br><small class="muted">Javob berilgan</small>{{/if}}
+          </td>
+          <td data-l="Bo'lim">{{#if bolim_nomi}}{{bolim_nomi}}{{else}}<span class="muted">Umumiy</span>{{/if}}</td>
+          {{#if ../manager}}
+          <td data-l="Muallif">{{muallif}}</td>
+          {{/if}}
+          <td data-l="Holat"><span class="badge {{statusBadge}}">{{statusLabel}}</span></td>
+          <td class="actions"><a class="btn btn-sm" href="/takliflar/{{id}}">Ko'rish</a></td>
+        </tr>
+        {{else}}
+        <tr><td colspan="{{#if manager}}7{{else}}6{{/if}}" class="empty">Hozircha taklif yoki shikoyatlar yo'q</td></tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>
